@@ -58,7 +58,7 @@
 <link rel="preload" as="image" href="/assets/hero.jpg" media="(min-width:901px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
    Cowboy Vehicle Shipping — design tokens
@@ -1226,29 +1226,178 @@ body{color:#2b160c}
 }
 @media (max-width:600px){.cv-logo{height:56px}}
 
+
+/* =====================================================================
+   V3: two-tier header, condensed industrial type, photo-led sections
+   ===================================================================== */
+:root{--font-display:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif}
+html{scroll-padding-top:104px}
+
+/* ---------- header ---------- */
+.site-header.cv-hdr{position:fixed;top:0;left:0;right:0;z-index:60;background:#fff!important;border-bottom:0;box-shadow:0 2px 0 var(--cv-gold),0 10px 28px -18px rgba(43,22,12,.55)}
+.cv-topbar{background:var(--cv-navy);color:#e9dccb;font-size:13.5px;max-height:40px;overflow:hidden;transition:max-height .25s ease}
+.cv-topbar .container{display:flex;justify-content:space-between;align-items:center;gap:20px;height:38px}
+.cv-tb-left{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.cv-tb-left svg{color:var(--cv-gold);flex:none}
+.cv-tb-right{display:flex;gap:22px;white-space:nowrap}
+.cv-tb-right a{color:#e9dccb;text-decoration:none;font-weight:600}
+.cv-tb-right a:hover{color:var(--cv-gold)}
+.site-header.is-scrolled .cv-topbar{max-height:0}
+.cv-hdr .header-inner{height:84px;gap:26px}
+.cv-hdr .brand{position:relative;align-self:flex-start;z-index:3;margin-right:6px}
+.cv-hdr .cv-logo{height:118px!important;width:auto;margin-top:-6px;filter:drop-shadow(0 6px 10px rgba(43,22,12,.28));transition:height .2s ease,margin .2s ease}
+.site-header.is-scrolled .cv-logo{height:78px!important;margin-top:3px}
+.cv-hdr .main-nav{gap:2px;margin-left:4px}
+.cv-hdr .main-nav > a,.cv-hdr .nav-toggle-btn{font-family:var(--font-display)!important;font-weight:700!important;font-size:18.5px!important;letter-spacing:.055em;text-transform:uppercase;color:var(--cv-navy)!important;padding:10px 13px!important;border-radius:0!important;background:none!important;position:relative;cursor:pointer}
+.cv-hdr .main-nav > a::after,.cv-hdr .nav-toggle-btn::after{content:"";position:absolute;left:13px;right:13px;bottom:2px;height:3px;background:var(--cv-gold);transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+.cv-hdr .main-nav > a:hover::after,.cv-hdr .has-menu:hover .nav-toggle-btn::after,.cv-hdr .has-menu.open .nav-toggle-btn::after{transform:scaleX(1)}
+.cv-hdr .main-nav > a:hover,.cv-hdr .nav-toggle-btn:hover{color:var(--cv-saddle)!important}
+.cv-hdr .nav-toggle-btn .chev{width:14px;height:14px}
+.cv-hdr .menu{border-radius:0 0 6px 6px!important;border:0!important;border-top:3px solid var(--cv-gold)!important;padding:8px 0!important;min-width:270px!important;box-shadow:0 22px 40px -18px rgba(43,22,12,.5)!important;top:calc(100% + 15px)!important}
+.cv-hdr .has-menu::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px}
+.cv-hdr .menu a{border-radius:0!important;padding:10px 20px!important;font-weight:600!important;font-size:15.5px!important;color:var(--cv-navy)!important}
+.cv-hdr .menu a:hover{background:var(--cv-mist)!important;color:var(--cv-saddle)!important}
+.cv-hdr .menu a.cv-menu-all{border-top:1px solid var(--cv-rule);margin-top:6px;color:var(--cv-saddle)!important;font-weight:700!important}
+.cv-hphone{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--cv-navy);flex:none;margin-left:auto}
+.cv-hphone-ic{width:42px;height:42px;border-radius:50%;background:var(--cv-mist);border:1px solid var(--cv-rule);display:grid;place-items:center;color:var(--cv-saddle)}
+.cv-hphone-ic svg{width:19px;height:19px}
+.cv-hphone-tx{display:grid;line-height:1.1}
+.cv-hphone-tx small{font-size:12px;font-weight:600;color:var(--cv-steel);letter-spacing:.03em}
+.cv-hphone-tx b{font-family:var(--font-display);font-weight:700;font-size:23px;letter-spacing:.02em;white-space:nowrap}
+.cv-hphone:hover b{color:var(--cv-saddle)}
+.cv-hdr .btn-call.cv-quote{background:var(--cv-gold)!important;color:var(--cv-navy)!important;border-radius:4px!important;font-family:var(--font-display)!important;font-weight:700!important;font-size:18px!important;letter-spacing:.06em!important;text-transform:uppercase;padding:13px 22px!important;box-shadow:0 3px 0 #c98531!important}
+.cv-hdr .btn-call.cv-quote:hover{background:#f5b96a!important;transform:none}
+.cv-hdr .mobile-nav a{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:18px}
+.cv-hdr .mobile-nav a.cv-mob-sub{font-family:var(--font-body);text-transform:none;letter-spacing:0;font-weight:600;font-size:15.5px;padding-left:34px;color:var(--cv-steel)}
+
+/* ---------- type ---------- */
+.hero.hero-lite .hero-copy h1{font-family:var(--font-display)!important;text-transform:uppercase;font-weight:700!important;font-size:clamp(2.9rem,6vw,4.8rem)!important;line-height:.98!important;letter-spacing:.005em!important}
+.lp-head h2,.hp-head h2,.loc-intro h2,.faq-head h2,.cv-why-head h2,.hp-about-copy h2,.cta-inner h2,.cv-pagehead h1{font-family:var(--font-display)!important;text-transform:uppercase;font-weight:700!important;letter-spacing:.012em!important;line-height:1.02!important;font-size:clamp(2.1rem,3.7vw,3.1rem)!important}
+.cv-prose h2,.cv-faq-group h2{font-family:var(--font-display)!important;text-transform:uppercase;font-weight:700!important;letter-spacing:.015em;font-size:clamp(1.7rem,2.6vw,2.15rem)!important;line-height:1.08}
+.cv-prose h3{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.03em;font-size:1.3rem}
+.hp-serv h3,.lp-step h3,.cv-why-item h3,.hp-veh h3,.loc-routes h3{font-family:var(--font-display)!important;text-transform:uppercase;font-weight:700!important;font-size:1.38rem!important;letter-spacing:.025em;line-height:1.1}
+.cv-eyebrow,.lp-eyebrow,.hp-eyebrow,.loc-eyebrow,.faq-eyebrow,.cta-eyebrow,.cv-kicker,.hp-ac-eyebrow{font-family:var(--font-display)!important;font-weight:700!important;font-size:16px!important;letter-spacing:.2em!important;text-transform:uppercase}
+.cv-eyebrow::before,.lp-eyebrow::before,.hp-eyebrow::before,.loc-eyebrow::before,.faq-eyebrow::before{width:30px!important;height:3px!important;clip-path:none!important;background:var(--cv-gold)!important}
+.lp-btn,.loc-btn,.hp-serv-all a,.cta-primary,.cta-secondary,.pq-btn{font-family:var(--font-display)!important;font-weight:700!important;font-size:18px!important;letter-spacing:.07em!important;text-transform:uppercase;border-radius:4px!important}
+.lp-btn,.hp-serv-all a{padding:13px 26px!important;box-shadow:0 3px 0 var(--cv-saddle-2)!important}
+.pq-title{font-family:var(--font-display)!important;text-transform:uppercase;letter-spacing:.03em;font-size:24px!important}
+.faq-q{font-size:1.05rem}
+.hp-ac-row b{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.03em;font-size:1.25rem}
+
+/* ---------- hero ---------- */
+.hero.hero-lite .hero-grid{padding-top:176px!important;padding-bottom:70px!important}
+.hero.hero-lite .hero-copy{max-width:640px}
+.hero.hero-lite .hero-copy .lede{font-size:1.15rem;max-width:560px}
+.cv-hero-points{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:0;font-family:var(--font-display);font-weight:600;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.cv-hero-points li{display:flex;align-items:center;gap:8px}
+.cv-hero-points svg{color:var(--cv-gold);flex:none}
+.hero.hero-lite .pquote{border-radius:8px!important;border-top:5px solid var(--cv-gold)}
+.cv-pagehead{padding-top:182px!important}
+
+/* ---------- stats band ---------- */
+.cv-stats{background:var(--cv-saddle);color:#fff;background-image:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.08))}
+.cv-stats .container{display:grid;grid-template-columns:repeat(4,1fr)}
+.cv-stat{padding:30px 26px;display:flex;align-items:center;gap:16px;border-left:1px solid rgba(255,255,255,.2)}
+.cv-stat:first-child{border-left:0;padding-left:0}
+.cv-stat b{font-family:var(--font-display);font-weight:700;font-size:3.4rem;line-height:.9;color:var(--cv-gold);letter-spacing:.01em}
+.cv-stat span{font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:.07em;font-size:17px;line-height:1.15}
+
+/* ---------- services: horizontal cards ---------- */
+.hp-services:not(.cv-related) .hp-serv-grid{grid-template-columns:1fr 1fr!important;gap:18px!important}
+.hp-services:not(.cv-related) .hp-serv{display:grid!important;grid-template-columns:auto 1fr;column-gap:22px;align-items:center;text-align:left!important;padding:20px 26px 20px 20px!important}
+.hp-services:not(.cv-related) .hp-serv-icimg{grid-row:1 / span 3;width:124px;height:124px;margin:0}
+.hp-services:not(.cv-related) .hp-serv-ic{grid-row:1 / span 3;margin:0}
+.hp-services:not(.cv-related) .hp-serv h3{margin:0 0 4px;align-self:end}
+.hp-services:not(.cv-related) .hp-serv p{margin:0 0 6px}
+.hp-services:not(.cv-related) .hp-serv .hp-serv-link{align-self:start}
+.hp-serv{border-radius:6px!important;box-shadow:none!important;border:1px solid var(--cv-rule)!important;border-left:4px solid var(--cv-saddle)!important;background:#fff!important}
+.hp-serv:hover{border-color:var(--cv-gold)!important;border-left-color:var(--cv-gold)!important;box-shadow:0 14px 26px -18px rgba(43,22,12,.5)!important}
+.cv-related .hp-serv{border-left:1px solid var(--cv-rule)!important;border-top:4px solid var(--cv-saddle)!important}
+.hp-serv-link{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.07em;font-size:16px!important;font-weight:700!important}
+
+/* ---------- process with photo (homepage) ---------- */
+.lp-how{background:var(--cv-mist)!important;border-top:1px solid var(--cv-rule);border-bottom:1px solid var(--cv-rule)}
+.cv-how-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.cv-how-photo{position:relative}
+.cv-how-photo img{width:100%;height:100%;min-height:440px;object-fit:cover;display:block;border-radius:6px;box-shadow:18px 18px 0 var(--cv-gold)}
+.cv-how-split .lp-head{text-align:left!important;margin:0 0 26px!important;max-width:none!important}
+.cv-how-split .lp-head .lp-sub{text-align:left!important;margin-left:0!important}
+.cv-how-split .lp-head .lp-eyebrow{justify-content:flex-start}
+.cv-how-split .lp-steps{grid-template-columns:1fr!important;border-top:0!important;gap:0!important;max-width:none!important;margin:0!important}
+.cv-how-split .lp-step,.cv-how-split .lp-step + .lp-step{display:grid;grid-template-columns:64px 1fr;column-gap:18px;padding:18px 0!important;border-left:0!important;border-top:1px solid var(--cv-rule)!important}
+.cv-how-split .lp-step .lp-num{grid-row:1 / span 2;font-size:50px!important;margin:0!important;color:var(--cv-saddle)!important}
+.cv-how-split .lp-step h3{margin:0 0 4px}
+.cv-how-split .lp-step p{margin:0}
+.cv-how-split .lp-how-cta{justify-content:flex-start!important;text-align:left;margin-top:24px}
+.lp-steps{border-top:3px solid var(--cv-saddle)}
+
+/* ---------- why: hat photo ---------- */
+.cv-why{background:#fff!important;border:0!important}
+.cv-why-photo{width:100%;height:300px;object-fit:cover;object-position:30% 35%;border-radius:6px;margin-top:26px;display:block;box-shadow:-14px 14px 0 var(--cv-gold)}
+.cv-why-grid{border-radius:6px!important;box-shadow:none!important;border:1px solid var(--cv-rule)}
+.cv-why-item{border-left:0}
+.hp-vehicles{background:var(--cv-mist)!important;border-top:1px solid var(--cv-rule)}
+.hp-veh,.faq-item,.loc-routes,.hp-about-card,.cv-table{border-radius:6px!important}
+
+/* ---------- closing band on the road photo ---------- */
+.cta-band{background:#2b160c url(/assets/hero.jpg) center 78% / cover no-repeat!important;position:relative}
+.cta-band::before{display:block!important;content:""!important;position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,13,6,.94),rgba(28,13,6,.74) 60%,rgba(28,13,6,.5))!important}
+.cta-inner{position:relative;padding-top:72px!important;padding-bottom:72px!important}
+.cta-primary{box-shadow:0 3px 0 #c98531!important}
+
+@media (max-width:1180px){.cv-hphone-tx small{display:none}.cv-hdr .main-nav > a,.cv-hdr .nav-toggle-btn{padding-left:9px!important;padding-right:9px!important;font-size:17px!important}}
+@media (max-width:1040px){
+  .cv-topbar{display:none}
+  .cv-hdr .header-inner{height:74px}
+  .cv-hdr .cv-logo,.site-header.is-scrolled .cv-logo{height:70px!important;margin-top:2px}
+  .cv-hdr .brand{align-self:center}
+  .cv-hphone-tx{display:none}
+  .hero.hero-lite .hero-grid{padding-top:112px!important}
+  .cv-pagehead{padding-top:118px!important}
+  .cv-how-split{grid-template-columns:1fr;gap:36px}
+  .cv-how-photo img{min-height:0;height:280px;box-shadow:10px 10px 0 var(--cv-gold)}
+  .cv-stats .container{grid-template-columns:1fr 1fr}
+  .cv-stat:nth-child(odd){border-left:0;padding-left:0}
+  .cv-stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.2)}
+}
+@media (max-width:760px){
+  .hp-services:not(.cv-related) .hp-serv-grid{grid-template-columns:1fr!important}
+  .hp-services:not(.cv-related) .hp-serv-icimg{width:92px;height:92px}
+  .cv-hdr .btn-call.cv-quote{padding:11px 13px!important;font-size:15.5px!important}
+  .cv-stat b{font-size:2.6rem}.cv-stat span{font-size:15px}.cv-stat{padding:22px 14px}
+  .cv-why-photo{height:220px}
+}
+@media (max-width:420px){.cv-hphone{display:none}}
+
 </style>
 </head>
 <body>
 
 <!-- ===================== HEADER ===================== -->
-<header class="site-header" id="top">
+<header class="site-header cv-hdr" id="top">
+  <div class="cv-topbar">
+    <div class="container">
+      <span class="cv-tb-left"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.500l1.700-7.300L2 9.500l7.100-.600z"/></svg> Door-to-door auto transport in all 50 states</span>
+      <span class="cv-tb-right"><a href="/wyoming-car-shipping">Wyoming Locations</a><a href="/car-shipping-checklist">Shipping Checklist</a><a href="/contact">Contact Us</a></span>
+    </div>
+  </div>
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="Cowboy Vehicle Shipping — home"><img class="cv-logo" src="/assets/logo.png" alt="Cowboy Vehicle Shipping" width="360" height="366"></a>
 
     <nav class="main-nav" aria-label="Primary">
-      <a href="/services">Services</a>
+      <div class="has-menu">
+        <button class="nav-toggle-btn" type="button" aria-expanded="false" aria-haspopup="true">Services <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="menu"><a href="/open-car-transport">Open Car Transport</a><a href="/enclosed-car-transport">Enclosed Car Transport</a><a href="/door-to-door-car-shipping">Door-to-Door Car Shipping</a><a href="/state-to-state-car-shipping">State-to-State Car Shipping</a><a href="/cross-country-car-shipping">Cross-Country Car Shipping</a><a href="/expedited-car-shipping">Expedited Car Shipping</a><a href="/snowbird-car-shipping">Snowbird Car Shipping</a><a href="/military-car-shipping">Military Car Shipping</a><a href="/auction-car-shipping">Auction Car Shipping</a><a class="cv-menu-all" href="/services">All Services &rarr;</a></div>
+      </div>
       <a href="/how-it-works">How It Works</a>
-      <a href="/car-shipping-cost">Cost</a>
+      <a href="/car-shipping-cost">Pricing</a>
+      <a href="/wyoming-car-shipping">Locations</a>
       <a href="/about">About</a>
       <a href="/faq">FAQ</a>
-      <a href="/contact">Contact</a>
     </nav>
 
-    <a class="btn-call cv-nophone" id="cvHeaderCall" href="#pquote">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
-      <span class="num-full" id="cvCallFull">Get a Free Quote</span>
-      <span class="num-short" id="cvCallShort">Free Quote</span>
-    </a>
+    <a class="cv-hphone" data-cv-needs-phone hidden data-cv-tel-href href="#pquote" aria-label="Call Cowboy Vehicle Shipping"><span class="cv-hphone-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span class="cv-hphone-tx"><small>Call for a quote</small><b data-cv-tel-text></b></span></a>
+    <a class="btn-call cv-quote" href="#pquote">Get a Free Quote</a>
 
     <button class="icon-burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
@@ -1259,12 +1408,14 @@ body{color:#2b160c}
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
     <div class="inner">
       <a href="/services">Services</a>
+      <a class="cv-mob-sub" href="/open-car-transport">Open Car Transport</a><a class="cv-mob-sub" href="/enclosed-car-transport">Enclosed Car Transport</a><a class="cv-mob-sub" href="/door-to-door-car-shipping">Door-to-Door Car Shipping</a><a class="cv-mob-sub" href="/state-to-state-car-shipping">State-to-State Car Shipping</a>
       <a href="/how-it-works">How It Works</a>
-      <a href="/car-shipping-cost">Cost</a>
+      <a href="/car-shipping-cost">Pricing</a>
+      <a href="/wyoming-car-shipping">Locations</a>
       <a href="/about">About</a>
       <a href="/faq">FAQ</a>
       <a href="/contact">Contact</a>
-      <a href="#pquote">Get a Quote</a>
+      <a href="#pquote">Get a Free Quote</a>
     </div>
   </nav>
 </header>
@@ -1285,6 +1436,7 @@ body{color:#2b160c}
       </div>
       <div class="hero-rest">
       <p class="lede reveal d2">The page you were looking for is not here. Head back to the <a href="/" style="color:#ffffff;text-decoration:underline">homepage</a>, browse our <a href="/services" style="color:#ffffff;text-decoration:underline">services</a>, or get your price right here.</p>
+      <ul class="cv-hero-points reveal d2"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.500l5 5L20 6.500"/></svg> Insured carriers</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.500l5 5L20 6.500"/></svg> Upfront pricing</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.500l5 5L20 6.500"/></svg> Door to door</li></ul>
       <div class="hero-badges reveal d3">
         <div class="hb"><span class="hb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>Insured Carriers</b><small>Verified before every pickup</small></span></div>
         <div class="hb"><span class="hb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1.5" x2="12" y2="22.5"/><path d="M17 5.5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span><b>Upfront Pricing</b><small>Nothing added at delivery</small></span></div>
